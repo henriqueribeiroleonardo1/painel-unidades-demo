@@ -19,3 +19,5 @@ npm start
 Acesse `http://localhost:3000` e entre com um dos usuários fictícios de demonstração:
 - **Usuário:** `Ana`, `Carlos` ou `Lucas`
 - **Senha padrão:** `demo1234` (ou defina `PAINEL_SENHA` no ambiente)
+
+
