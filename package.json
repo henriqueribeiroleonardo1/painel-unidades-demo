@@ -1,0 +1,13 @@
+{
+  "name": "painel-unidades-demo",
+  "version": "1.0.0",
+  "description": "Painel de gestão financeira e produção multiunidade (versão simplificada em Node.js/Express para portfólio)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "express-session": "^1.18.1"
+  }
+}
