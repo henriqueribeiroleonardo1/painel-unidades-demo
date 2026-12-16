@@ -18,9 +18,36 @@ const USUARIOS = {
   lucas: { nome: 'Lucas', unidades: ['gyn', 'sam', 'fox', 'alx'] }
 };
 
+function svgLogo(cor, letra, nome) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" width="180" height="44"><rect x="2" y="4" width="36" height="36" rx="11" fill="${cor}"/><path d="M13 28V16l7-4 7 4v12l-7 4-7-4z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><text x="48" y="28" font-family="system-ui,sans-serif" font-weight="800" font-size="16" fill="#12151D">${nome}</text></svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
 function anonimizarHtml(html) {
+  const novosLogos = {
+    gyn: svgLogo('#4F46E5', 'N', 'Norte'),
+    sam: svgLogo('#0D9488', 'S', 'Sul'),
+    fox: svgLogo('#D97706', 'O', 'Oeste'),
+    alx: svgLogo('#BE185D', 'L', 'Leste')
+  };
+  const marcaPainel = '<svg class="qd" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4F46E5"/><path d="M10 23V13l8-4.5L26 13v10l-8 4.5L10 23z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="18" cy="18" r="3" fill="#fff"/></svg>';
   return html
-    .replace(/const LOGO=\{[^}]*\};/, 'const LOGO={};')
+    .replace(/const LOGO=\{[^}]*\};/, `const LOGO=${JSON.stringify(novosLogos)};`)
+    .replace(/<i class="qd">[\s\S]*?<\/i>/, marcaPainel)
+    .replace(/#1502CC/g, '#4F46E5')
+    .replace(/#E7E4FA/g, '#EEF2FF')
+    .replace(/#0A0180/g, '#312E81')
+    .replace(/#3273A9/g, '#0D9488')
+    .replace(/#DCE8F2/g, '#CCFBF1')
+    .replace(/#1C4A73/g, '#115E59')
+    .replace(/#E1571D/g, '#D97706')
+    .replace(/#F7DCC6/g, '#FEF3C7')
+    .replace(/#8A2E12/g, '#92400E')
+    .replace(/#B23F0E/g, '#B45309')
+    .replace(/#1F8A5B/g, '#BE185D')
+    .replace(/#D9F0E4/g, '#FCE7F3')
+    .replace(/#12523A/g, '#831843')
+    .replace(/#17704A/g, '#9D174D')
     .replace(/Líder Goiânia/g, 'Unidade Norte')
     .replace(/Líder Samambaia/g, 'Unidade Sul')
     .replace(/Fox Ceilândia/g, 'Unidade Oeste')
